@@ -79,36 +79,29 @@ el catálogo central de enrutamiento y solo ve contenido commiteado.
 
 ## Modelo de dependencias
 
-`Cargo.toml` declara versiones publicadas:
+Producción y las releases resuelven dependencias desde crates.io:
 
 ```toml
 [dependencies]
 xfetch-layer-api = "0.3.3"
+netsrs = "0.1.0"
 serde_json = "1"
 ```
 
-La lógica de red reutilizable viene del crate `rscluster/netsrs`. Durante la
-fase local experimental la capa apunta al checkout local; cuando `netsrs` se
-publique pasa a dependencia solo por versión:
-
-```toml
-[dependencies]
-netsrs = { path = "../../rscluster/netsrs" }
-```
-
-Las dependencias publicadas se resuelven desde crates.io en las compilaciones
-normales y en la CI; la CI no aplica parches locales. Durante el desarrollo
-local multi-repo, un `.cargo/config.toml` opcional ignorado por git puede
-apuntar Cargo a checkouts locales cuando se prueban cambios sin publicar:
+La lógica de red reutilizable viene del crate externo `rscluster/netsrs`.
+Durante el desarrollo local multi-repo, un `.cargo/config.toml` opcional
+ignorado por git puede apuntar temporalmente Cargo a checkouts del workspace;
+las rutas de abajo son ejemplos y dependen del layout de tu workspace:
 
 ```toml
 [patch.crates-io]
-xfetch-layer-api = { path = "../../xfetch-cli/api/crates/layer-api" }
-<crate> = { path = "../../rscluster/<crate>" }
+xfetch-layer-api = { path = "../ruta/a/xfetch-cli/api/crates/layer-api" }
+netsrs = { path = "../ruta/a/netsrs" }
 ```
 
-Mantené ese archivo solo en local e ignorado por git; quitalo o volvé a la
-resolución del registro antes de publicar o pushear.
+Mantené ese archivo solo en local e ignorado por git; no commitees overrides ni
+parches de rutas locales. Producción, CI y las releases del catálogo deben usar
+las versiones de crates.io de arriba.
 
 ## Trabajar con crates de `rscluster`
 

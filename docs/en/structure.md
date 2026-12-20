@@ -50,10 +50,12 @@ The split mirrors the `dev` layer with `reviewers` and `dirrs`:
   never the other way around. `rscluster` crates do not know about layers,
   xfetch or the net CLI.
 
-During local multi-repo development, an ignored `.cargo/config.toml` may patch
-a crate to a local checkout under `../../rscluster/<crate>`; committed
-`Cargo.toml` files always declare registry versions and CI never applies local
-patches. See [Development](structure/04-development.md).
+During local multi-repo development, an ignored `.cargo/config.toml` may
+temporarily patch a crate to a local workspace checkout; the relative path
+depends on your workspace layout (for example `../path/to/<crate>`). Production
+and released builds must use crates.io versions declared in `Cargo.toml`, and
+CI never applies local patches. See
+[Development](structure/04-development.md).
 
 ## Rules of place and subdivision
 

@@ -75,36 +75,29 @@ central routing catalog and only sees committed repository content.
 
 ## Dependency model
 
-`Cargo.toml` declares published versions:
+Production and released builds resolve dependencies from crates.io:
 
 ```toml
 [dependencies]
 xfetch-layer-api = "0.3.3"
+netsrs = "0.1.0"
 serde_json = "1"
 ```
 
-Reusable network logic comes from the `rscluster/netsrs` crate. During the
-local experimental phase the layer points at the local checkout; once `netsrs`
-is published it moves to a version-only dependency:
-
-```toml
-[dependencies]
-netsrs = { path = "../../rscluster/netsrs" }
-```
-
-The published dependencies are resolved from crates.io in regular builds and
-CI; CI does not apply local patches. During local multi-repo development, an
-optional gitignored `.cargo/config.toml` can point Cargo at local checkouts
-when testing unpublished changes:
+Reusable network logic comes from the external `rscluster/netsrs` crate. During
+local multi-repo development, an optional gitignored `.cargo/config.toml` can
+temporarily point Cargo at workspace checkouts; the paths below are examples
+and depend on your workspace layout:
 
 ```toml
 [patch.crates-io]
-xfetch-layer-api = { path = "../../xfetch-cli/api/crates/layer-api" }
-<crate> = { path = "../../rscluster/<crate>" }
+xfetch-layer-api = { path = "../path/to/xfetch-cli/api/crates/layer-api" }
+netsrs = { path = "../path/to/netsrs" }
 ```
 
-Keep that file local and gitignored; remove it or revert to registry resolution
-before publishing or pushing.
+Keep that file local and gitignored; do not commit local path overrides or
+patches. Production, CI and catalog releases must use the crates.io versions
+above.
 
 ## Working with `rscluster` crates
 

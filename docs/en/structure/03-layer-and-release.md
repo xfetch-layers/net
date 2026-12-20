@@ -93,11 +93,11 @@ from source until the workflow is re-enabled.
 Reusable network logic lives in external repositories under the
 [`rscluster`](https://github.com/rscluster) organization. Each crate is
 published independently on crates.io, with its own version, tests, README,
-license, changelog and CI. The layer declares it as a version-only dependency
-(for example `<crate> = "0.1.0"`) and neither vendors nor publishes it.
+license, changelog and CI. Production and released builds declare it as a
+version-only dependency (`netsrs = "0.1.0"`) and neither vendor nor publish it.
 
-During the local experimental phase the layer points directly at the local
-checkout (`netsrs = { path = "../../rscluster/netsrs" }`). Once the crate is
-published, move to a version-only dependency and use an ignored
-`.cargo/config.toml` path patch only for unpublished local changes. See
+During local multi-repo development, an ignored `.cargo/config.toml` path patch
+may temporarily point at a workspace checkout; the path depends on your
+workspace layout (for example `../path/to/netsrs`). Never commit local paths:
+production, CI and catalog releases must resolve the crate from crates.io. See
 [Development](04-development.md).

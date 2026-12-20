@@ -18,4 +18,8 @@ JSON fields: `interface`, `status`, `link_quality`, `signal_level_dbm`,
 
 SSIDs are redacted by default because they can identify a private network; pass
 `--show-ssid` only when needed. Missing `iw` or `/proc/net/wireless` yields an
-empty list rather than a failure.
+empty list rather than a failure. On macOS, Wi-Fi devices and link state come
+from `networksetup` hardware ports and `ipconfig getsummary` (with a
+`networksetup -getairportnetwork` SSID fallback); macOS may redact the SSID for
+privacy, and channel, signal, noise and link quality stay `null` without a slow
+or privileged source.
