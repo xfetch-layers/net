@@ -7,9 +7,11 @@ xfetch net dns hosts [--json]
 xfetch net dns query <name> [--type A|AAAA|CNAME|MX|NS|PTR|TXT] [--timeout-ms N] [--json]
 ```
 
-- `resolvers` (default): parsed `/etc/resolv.conf` resolvers, search domains
-  and options.
-- `hosts`: parsed `/etc/hosts` entries.
+- `resolvers` (default): configured resolvers, search domains and options.
+  Linux reads `/etc/resolv.conf`; Windows queries DnsClient settings; macOS
+  parses `scutil --dns` and falls back to `/etc/resolv.conf`.
+- `hosts`: parsed `/etc/hosts` entries on Linux and macOS, and the Windows
+  hosts file on Windows.
 - `query`: one explicit DNS UDP query against the first configured resolver.
   Timeout is 1–60000 ms, default 2000. This is an active network operation.
 

@@ -94,11 +94,12 @@ instalaciones compilan desde fuente hasta reactivar el workflow.
 La lógica de red reutilizable vive en repositorios externos bajo la
 organización [`rscluster`](https://github.com/rscluster). Cada crate se publica
 de forma independiente en crates.io, con su propia versión, tests, README,
-licencia, changelog y CI. La capa lo declara como dependencia solo por versión
-(por ejemplo `<crate> = "0.1.0"`) y no lo vende ni lo publica.
+licencia, changelog y CI. Producción y las releases lo declaran como
+dependencia solo por versión (`netsrs = "0.1.0"`) y no lo venden ni lo
+publican.
 
-Durante la fase local experimental la capa apunta directamente al checkout
-local (`netsrs = { path = "../../rscluster/netsrs" }`). Cuando el crate se
-publique, pasar a dependencia solo por versión y usar un parche de ruta en
-`.cargo/config.toml` ignorado solo para cambios locales sin publicar. Ver
-[Desarrollo](04-development.md).
+Durante el desarrollo local multi-repo, un parche de ruta en
+`.cargo/config.toml` ignorado por git puede apuntar temporalmente a un checkout
+del workspace; la ruta depende del layout (por ejemplo `../ruta/a/netsrs`).
+Nunca commitees rutas locales: producción, CI y las releases del catálogo deben
+resolver el crate desde crates.io. Ver [Desarrollo](04-development.md).
