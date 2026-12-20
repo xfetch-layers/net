@@ -1,0 +1,16 @@
+[package]
+name = "xfetch-layer-net"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.0"
+license = "GPL-3.0-only"
+description = "Local network monitoring toolkit for xfetch"
+
+[[bin]]
+name = "xfetch-layer-net"
+path = "src/main.rs"
+
+[dependencies]
+xfetch-layer-api = "0.3.3"
+netsrs = { path = "../../rscluster/netsrs" }
+serde_json = "1.0.157"
