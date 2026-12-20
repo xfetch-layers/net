@@ -5,9 +5,10 @@
 [![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 
 Local network monitoring toolkit for xfetch, packaged as one installable layer.
-The reusable logic lives in the sibling [`rscluster/netsrs`](../../rscluster/netsrs)
-library; this crate owns the layer protocol, CLI surface, progressive help and
-JSON/text rendering.
+The reusable logic lives in the external
+[`netsrs`](https://crates.io/crates/netsrs) crate
+([source](https://github.com/rscluster/netsrs)); this crate owns the layer
+protocol, CLI surface, progressive help and JSON/text rendering.
 
 ```bash
 xfetch layer install ./xfetch-layers/net
@@ -64,9 +65,12 @@ every fetch:
 
 ## Local development
 
-The layer depends on the local `netsrs` path while the library is being
-developed (`../../rscluster/netsrs`). Publish `netsrs` and switch to a
-version-only dependency before releasing the layer through the catalog.
+Production and released builds use the published crates.io dependency
+(`netsrs = "0.1.0"`). During local multi-repo development, an optional
+gitignored `.cargo/config.toml` can temporarily point Cargo at a workspace
+checkout of `netsrs`; the relative path is only an example and depends on your
+workspace layout (for example `../path/to/netsrs`). Do not commit local paths:
+catalog and production releases must resolve `netsrs` from crates.io.
 
 ```bash
 cargo test
@@ -89,12 +93,24 @@ beta, so repository installs build from source until it is re-enabled.
 
 - `review` exits with code `2` when any finding is reported, including `info`
   severity findings; a clean review prints `no findings` and exits `0`.
-- `ports --process` is best effort. Without privileges `/proc/<pid>/fd` may be
-  unreadable, so sockets still list with `pid=- process=-` and the command
-  succeeds.
+- `ports --process` is best effort. On Linux `/proc/<pid>/fd` may be unreadable
+  without privileges, on Windows protected processes may be skipped and on
+  macOS the `netstat -anv` `process:pid` column may omit rows, so sockets still
+  list with `pid=- process=-` and the command succeeds.
 - `firewall` reports `backend: unknown` (or the detected backend) with
-  `readable: no` and a `note` when `nft`/`iptables-save` are unreadable or no
-  ufw/firewalld configuration exists. The layer never escalates privileges.
+  `readable: no` and a `note` when no source is readable. Linux detects
+  nftables, iptables, ufw and firewalld; Windows reports `windows-firewall`;
+  macOS reports `macos-firewall` from the Application Firewall and adds PF
+  policies/rules when `pfctl` is readable (PF usually requires root). The layer
+  never escalates privileges.
+- Platform collection is delegated to `netsrs`: Linux uses procfs/sysfs and
+  bounded system utilities, Windows uses PowerShell/CIM queries, and macOS uses
+  bounded read-only `ifconfig`, `netstat`, `scutil`, `arp`/`ndp`,
+  `networksetup`, `ipconfig`, `pfctl` and `socketfilterfw` calls. macOS
+  wireless links expose status and SSID when macOS does not redact it; channel,
+  signal, noise and link quality stay `null` without a slow or privileged
+  source. `traffic` drop counters are `0` on macOS because `netstat -inb` does
+  not report drops separately.
 - Collector failures are kept in `notes`: `summary` shows a notes count and
   list, `report --json` includes `snapshot.notes`, and `review all` emits
   `NET-REVIEW-001` (firewall unreadable) and `NET-REVIEW-002` (collector note)

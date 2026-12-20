@@ -18,4 +18,8 @@ Campos JSON: `interface`, `status`, `link_quality`, `signal_level_dbm`,
 
 Los SSID se redactan por defecto porque pueden identificar una red privada;
 pasá `--show-ssid` solo cuando haga falta. Si falta `iw` o `/proc/net/wireless`
-se obtiene una lista vacía en lugar de un error.
+se obtiene una lista vacía en lugar de un error. En macOS, los dispositivos
+Wi-Fi y el estado del enlace vienen de los hardware ports de `networksetup` y de
+`ipconfig getsummary` (con respaldo `networksetup -getairportnetwork` para el
+SSID); macOS puede redactar el SSID por privacidad y canal, señal, ruido y
+calidad quedan en `null` sin una fuente lenta o privilegiada.

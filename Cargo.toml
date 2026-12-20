@@ -12,5 +12,5 @@ path = "src/main.rs"
 
 [dependencies]
 xfetch-layer-api = "0.3.3"
-netsrs = { path = "../../rscluster/netsrs" }
+netsrs = "0.1.0"
 serde_json = "1.0.157"

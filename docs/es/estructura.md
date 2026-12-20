@@ -53,9 +53,10 @@ La división replica el modelo de la capa `dev` con `reviewers` y `dirrs`:
   xfetch ni el CLI de net.
 
 Durante el desarrollo local multi-repo, un `.cargo/config.toml` ignorado por
-git puede parchear un crate a un checkout local bajo
-`../../rscluster/<crate>`; los `Cargo.toml` commiteados siempre declaran
-versiones del registro y la CI nunca aplica parches locales. Ver
+git puede parchear temporalmente un crate a un checkout local del workspace; la
+ruta relativa depende del layout de tu workspace (por ejemplo
+`../ruta/a/<crate>`). Producción y las releases deben usar las versiones de
+crates.io declaradas en `Cargo.toml`, y la CI nunca aplica parches locales. Ver
 [Desarrollo](structure/04-development.md).
 
 ## Reglas de lugar y subdivisión

@@ -13,3 +13,9 @@ Campos JSON sin muestreo: `interface`, `rx_bytes`, `rx_packets`, `rx_errors`,
 `rx_dropped`, `tx_bytes`, `tx_packets`, `tx_errors`, `tx_dropped`. Con muestreo:
 `interface`, `elapsed_ms`, `rx_bytes_per_sec`, `tx_bytes_per_sec`,
 `rx_packets_per_sec`, `tx_packets_per_sec`.
+
+## Notas
+
+Los contadores vienen de procfs en Linux, de las estadísticas de adaptadores en
+Windows o de `netstat -inb` en macOS. macOS no informa paquetes descartados por
+separado, así que allí los contadores de descarte son `0`.
