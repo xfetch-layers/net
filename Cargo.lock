@@ -17,6 +17,8 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 [[package]]
 name = "netsrs"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "648a7f858932c0ccf2f3f9b0d08dac4aba36efde9bc18356f49c68767a028460"
 
 [[package]]
 name = "proc-macro2"
