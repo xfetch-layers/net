@@ -4,6 +4,11 @@ All notable changes to the `net` layer are documented in this file.
 
 ## Unreleased
 
+### Added
+
+- `CONTRIBUTING.md`, `SECURITY.md` and `CODE_OF_CONDUCT.md` community and
+  security documents, linked from the README.
+
 ### Changed
 
 - `netsrs` is declared as the published crates.io dependency

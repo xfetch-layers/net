@@ -133,3 +133,18 @@ beta, so repository installs build from source until it is re-enabled.
 - Wi-Fi SSIDs are redacted unless `--show-ssid` is given.
 - Unreadable sources (for example firewall rules without privileges) are
   reported as notes instead of failing silently or escalating.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). For security issues, follow
+[SECURITY.md](SECURITY.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+GPL-3.0-only. Copyright (C) 2026 xscriptor <x@xscriptor.com>. See
+[LICENSE](LICENSE).
